@@ -9,6 +9,8 @@
     "data": [
         "security/equipment_rental_security.xml",
         "security/ir.model.access.csv",
+        "views/equipment_rental_views.xml",
+        "views/equipment_rental_menus.xml",
     ],
     "application": True,
     "installable": True,

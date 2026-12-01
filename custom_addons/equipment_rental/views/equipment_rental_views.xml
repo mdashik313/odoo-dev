@@ -11,6 +11,9 @@
                 <field name="name"/>
                 <field name="customer_id"/>
                 <field name="equipment_id"/>
+                <field name="sale_order_id"
+                       optional="show"
+                       groups="sales_team.group_sale_salesman"/>
                 <field name="start_date"/>
                 <field name="end_date"/>
                 <field name="quantity"/>
@@ -33,26 +36,16 @@
         <field name="arch" type="xml">
             <form string="Equipment Rental">
                 <header>
-                    <button name="action_confirm"
-                            type="object"
-                            string="Confirm"
-                            class="btn-primary"
-                            invisible="state != 'draft'"/>
-                    <button name="action_return"
-                            type="object"
-                            string="Mark Returned"
-                            class="btn-primary"
-                            invisible="state != 'confirmed'"/>
-                    <button name="action_cancel"
-                            type="object"
-                            string="Cancel"
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_return" type="object" string="Mark Returned"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
                             invisible="state in ('returned', 'cancelled')"/>
-                    <button name="action_reset_to_draft"
-                            type="object"
+                    <button name="action_reset_to_draft" type="object"
                             string="Reset to Draft"
                             invisible="state not in ('returned', 'cancelled')"/>
-                    <field name="state"
-                           widget="statusbar"
+                    <field name="state" widget="statusbar"
                            statusbar_visible="draft,confirmed,returned,cancelled"/>
                 </header>
                 <sheet>
@@ -67,6 +60,11 @@
                             <field name="customer_id"
                                    options="{'no_create_edit': True}"/>
                             <field name="equipment_id"/>
+                            <field name="sale_order_id"
+                                   domain="[('partner_id', '=', customer_id),
+                                            ('state', 'in', ['draft', 'sent'])]"
+                                   context="{'default_partner_id': customer_id}"
+                                   groups="sales_team.group_sale_salesman"/>
                             <field name="quantity"/>
                             <field name="rental_price"/>
                         </group>
@@ -81,7 +79,8 @@
                         </group>
                     </group>
                     <group string="Additional Information">
-                        <field name="notes" placeholder="Rental terms or internal notes..."/>
+                        <field name="notes"
+                               placeholder="Rental terms or internal notes..."/>
                     </group>
                 </sheet>
             </form>

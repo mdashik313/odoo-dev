@@ -56,6 +56,13 @@ class EquipmentRental(models.Model):
         ondelete="restrict",
         check_company=True,
     )
+    sale_order_id = fields.Many2one(
+        comodel_name="sale.order",
+        string="Sales Quotation",
+        ondelete="set null",
+        copy=False,
+        check_company=True,
+    )
     # First day of the rental.
     # fields.Date.context_today respects the user's context/timezone better than date.today().
     start_date = fields.Date(
@@ -227,6 +234,17 @@ class EquipmentRental(models.Model):
         for rental in self:
             if rental.rental_price < 0:
                 raise ValidationError(_("Rental price cannot be negative."))
+
+    @api.constrains("customer_id", "sale_order_id")
+    def _check_quotation_customer(self):
+        for rental in self:
+            if (
+                rental.sale_order_id
+                and rental.sale_order_id.partner_id != rental.customer_id
+            ):
+                raise ValidationError(
+                    _("The rental customer must match the quotation customer.")
+                )
 
     def action_confirm(self):
         # Intended for a form button/server action.

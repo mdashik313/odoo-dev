@@ -11,6 +11,8 @@
         "security/ir.model.access.csv",
         "views/equipment_rental_views.xml",
         "views/sale_order_views.xml",
+        "report/equipment_rental_templates.xml",
+        "report/equipment_rental_report.xml",
         "views/equipment_rental_menus.xml",
     ],
     "application": True,

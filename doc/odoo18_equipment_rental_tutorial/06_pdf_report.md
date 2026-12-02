@@ -75,14 +75,14 @@ equipment_rental/report/equipment_rental_templates.xml
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td t-field="rental.equipment_id"/>
-                                    <td class="text-end" t-field="rental.quantity"/>
-                                    <td class="text-end" t-field="rental.rental_price"/>
+                                    <td><span t-field="rental.equipment_id"/></td>
+                                    <td class="text-end"><span t-field="rental.quantity"/></td>
+                                    <td class="text-end"><span t-field="rental.rental_price"/></td>
                                     <td class="text-end">
                                         <span t-field="rental.duration_days"/>
                                         <span> day(s)</span>
                                     </td>
-                                    <td class="text-end" t-field="rental.total_cost"/>
+                                    <td class="text-end"><span t-field="rental.total_cost"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -93,8 +93,9 @@ equipment_rental/report/equipment_rental_templates.xml
                                 <table class="table table-sm">
                                     <tr>
                                         <td><strong>Total Rental Cost</strong></td>
-                                        <td class="text-end"
-                                            t-field="rental.total_cost"/>
+                                        <td class="text-end">
+                                            <span t-field="rental.total_cost"/>
+                                        </td>
                                     </tr>
                                 </table>
                             </div>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_equipment_rental_agreement" model="report.paperformat">
+        <field name="name">Equipment Rental Agreement A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">25</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">30</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_equipment_rental" model="ir.actions.report">
+        <field name="name">Rental Agreement</field>
+        <field name="model">equipment.rental</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">equipment_rental.report_equipment_rental_agreement</field>
+        <field name="report_file">equipment_rental.report_equipment_rental_agreement</field>
+        <field name="binding_model_id" ref="model_equipment_rental"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_equipment_rental_agreement"/>
+        <field name="print_report_name">'Rental Agreement - %s' % (object.name)</field>
+    </record>
+</odoo>
